@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.xcarchive
+*.dSYM/
+.DS_Store
+*.p12
+*.pfx
+*.provisionprofile

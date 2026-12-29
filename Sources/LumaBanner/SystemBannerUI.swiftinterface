@@ -1,0 +1,25 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+// swift-module-flags: -target arm64-apple-macos27.3 -enable-objc-interop -enable-library-evolution -language-mode 5 -module-name SystemBannerUI
+import SwiftUI
+public protocol SystemBannerContent : Swift.CustomStringConvertible, Swift.Equatable {}
+public struct DisplayBrightnessSystemBannerContent : SystemBannerUI.SystemBannerContent {
+  public var description: Swift.String { get }
+  public static func == (lhs: Self, rhs: Self) -> Swift.Bool
+}
+extension SystemBannerUI.SystemBannerContent where Self == SystemBannerUI.DisplayBrightnessSystemBannerContent {
+  public static func displayBrightness(displayName: Swift.String?, value: Swift.Double, range: Swift.ClosedRange<Swift.Double>, isEnabled: Swift.Bool, duration: Swift.Double?, targetDisplayID: Swift.UInt32?, onValueChanged: ((Swift.Double, Swift.Double) -> Swift.Void)?) -> SystemBannerUI.DisplayBrightnessSystemBannerContent
+}
+@MainActor public class SystemBannerPresenter {
+  public init()
+  public weak var presentationHost: (any SystemBannerUI.SystemBannerPresentationHost)? { get set }
+  public func present<C>(_ content: C) -> Swift.Bool where C : SystemBannerUI.SystemBannerContent
+  public func makeBannerView(for display: Swift.Int) -> some SwiftUI.View
+  public func dismiss(animated: Swift.Bool, completion: @escaping () -> Swift.Void) -> Swift.Bool
+  deinit
+}
+public enum SystemBannerKeepAliveReason { case interacting, hovering, marqueeing }
+@MainActor public protocol SystemBannerPresentationHost : AnyObject {
+  func presenter(_ presenter: SystemBannerUI.SystemBannerPresenter, stayVisibleFor reasons: [SystemBannerUI.SystemBannerKeepAliveReason])
+  func presenterDidDismissSystemBanner(_ presenter: SystemBannerUI.SystemBannerPresenter, transitioning: Swift.Bool)
+}
